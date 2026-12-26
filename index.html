@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>يوسف سيد | Youssef Sayed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      background: #050509;
+      color: #fff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* ===== الخلفية الغامضة المتحركة في الصفحة كلها ===== */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(124, 58, 237, 0.28), transparent 48%),
+        radial-gradient(circle at 75% 70%, rgba(6, 182, 212, 0.22), transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.1), transparent 55%);
+      animation: fogMove 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes fogMove {
+      0% { transform: scale(1) translate(0, 0); filter: hue-rotate(0deg); }
+      100% { transform: scale(1.18) translate(-2%, -3%); filter: hue-rotate(30deg); }
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+
+    /* ===== حاوية الصفحة (نص فوق للصورة + نص تحت للمواقع) ===== */
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      padding: 20px;
+    }
+
+    /* ===== النص العلوي: دايرة الصورة الكبيرة ===== */
+    .top-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .avatar-ring {
+      position: relative;
+      /* حجم دايرة كبير ومتجاوب مع أي شاشة */
+      width: min(56vh, 340px);
+      height: min(56vh, 340px);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: popIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    @keyframes popIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* توهج ضبابي بيدور حوالين الدايرة */
+    .avatar-ring::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #7c3aed, #06b6d4, #ec4899, #7c3aed);
+      animation: spinGlow 4.5s linear infinite;
+      filter: blur(14px);
+      opacity: 0.85;
+    }
+
+    .avatar-ring::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #7c3aed, #06b6d4, #ec4899, #7c3aed);
+      animation: spinGlow 4.5s linear infinite;
+    }
+
+    @keyframes spinGlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 28%;
+      border: 6px solid #090912;
+      transition: transform 0.4s ease;
+    }
+
+    .hero-img:hover {
+      transform: scale(1.03);
+    }
+
+    /* ===== النص السفلي: الاسم + دوائر المنصات ===== */
+    .bottom-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeUp 1s ease 0.2s forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, #a78bfa, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 24px;
+    }
+
+    .circles-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .circle-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      font-size: 1.9rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .circle-btn:hover {
+      transform: translateY(-8px) scale(1.12);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .instagram:hover {
+      background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
+      box-shadow: 0 0 28px rgba(225, 48, 108, 0.75);
+    }
+
+    .tiktok:hover {
+      background: #111;
+      box-shadow: -4px -4px 18px rgba(0, 242, 234, 0.7), 4px 4px 18px rgba(255, 0, 80, 0.7);
+    }
+
+    .facebook:hover {
+      background: #1877f2;
+      box-shadow: 0 0 28px rgba(24, 119, 242, 0.75);
+    }
+
+    .whatsapp:hover {
+      background: #25d366;
+      box-shadow: 0 0 28px rgba(37, 211, 102, 0.75);
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 12px;
+      z-index: 2;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    @media (max-width: 480px) {
+      .avatar-ring {
+        width: min(72vw, 270px);
+        height: min(72vw, 270px);
+      }
+      .circles-container {
+        gap: 16px;
+      }
+      .circle-btn {
+        width: 64px;
+        height: 64px;
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+  <canvas id="particles"></canvas>
+
+  <div class="wrapper">
+    <!-- النص العلوي: دايرة الصورة الكبيرة -->
+    <div class="top-section">
+      <div class="avatar-ring">
+        <img src="imgs/DIJFE7509.JPG" alt="Youssef Sayed" class="hero-img" />
+      </div>
+    </div>
+
+    <!-- النص السفلي: الاسم ودوائر اللوجوهات -->
+    <div class="bottom-section">
+      <h1>Youssef Sayed</h1>
+      <p class="subtitle">اضغط على أي منصة للتواصل معي ✨</p>
+
+      <div class="circles-container">
+        <a href="https://www.instagram.com/youssef_sayed_20_08?jplx=b3Q3bHU0Z3d5ZGUy&utm_source=qr" target="_blank" rel="noopener noreferrer" class="circle-btn instagram" title="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://www.tiktok.com/@yousssef777?_r=1&_t=ZS-9CMl72SOrTx" target="_blank" rel="noopener noreferrer" class="circle-btn tiktok" title="TikTok">
+          <i class="fab fa-tiktok"></i>
+        </a>
+
+        <a href="https://www.facebook.com/share/1KMYYcnNKF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="circle-btn facebook" title="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="https://wa.me/201552398003" target="_blank" rel="noopener noreferrer" class="circle-btn whatsapp" title="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">© 2026 Youssef Sayed</div>
+
+  <script>
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height, particlesArray;
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.size = Math.random() * 2 + 0.6;
+        this.speedX = (Math.random() - 0.5) * 0.65;
+        this.speedY = (Math.random() - 0.5) * 0.65;
+        this.color = Math.random() > 0.5 ? 'rgba(167, 139, 250, 0.75)' : 'rgba(103, 232, 249, 0.75)';
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x > width || this.x < 0) this.speedX = -this.speedX;
+        if (this.y > height || this.y < 0) this.speedY = -this.speedY;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+    }
+
+    function init() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      particlesArray = [];
+      const count = Math.min(Math.floor((width * height) / 13000), 85);
+      for (let i = 0; i < count; i++) {
+        particlesArray.push(new Particle());
+      }
+    }
+
+    function connect() {
+      for (let a = 0; a < particlesArray.length; a++) {
+        for (let b = a + 1; b < particlesArray.length; b++) {
+          const dx = particlesArray[a].x - particlesArray[b].x;
+          const dy = particlesArray[a].y - particlesArray[b].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.strokeStyle = `rgba(167, 139, 250, ${0.18 - dist / 650})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      particlesArray.forEach((p) => {
+        p.update();
+        p.draw();
+      });
+      connect();
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', init);
+    init();
+    animate();
+  </script>
+</body>
+</html>
